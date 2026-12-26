@@ -12,11 +12,12 @@ SAE J2534 pass-through DLLs on Windows are traditionally **32-bit**. Using the M
 ## Setup Commands
 1. Download and install [MSYS2](https://www.msys2.org/) to the default path (`C:\msys64`).
 2. Open **MSYS2 MINGW32** from the Start Menu (look for the blue/gray `MINGW32` icon—not `MSYS` or `UCRT64`).
+    - Note: If it is missing from the Start Menu open it with File Explorer in `C:\msys64`.
 3. Update packages and install the 32-bit toolchain:
 
 ```bash
 pacman -Syu
-pacman -S --needed mingw-w64-i686-gcc mingw-w64-i686-make mingw-w64-i686-cmake git
+pacman -S --needed nano mingw-w64-i686-gcc mingw-w64-i686-binutils mingw-w64-i686-cmake make git
 ```
 
  * Confirm your architecture and compiler:

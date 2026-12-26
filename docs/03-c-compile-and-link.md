@@ -1,47 +1,102 @@
-# 03 — C Hello World: Compiling & Linking
+# 03 — C Compilation, Headers, and Shared Libraries
 
-**Objective:** Understand the difference between **compiling** (source to object code) and **linking** (object code to `.exe` or `.dll`).
+**Objective:** Build a working `main()` program, extract a `hello()` function, split it into a header/source pair, and compile a shared library linked from your main program.
 
-You don't need to memorize C syntax for this lab—just the two-stage pipeline every C/C++ automotive tool uses.
-
-## Create the Starter File
-In `nand-car-src/src/hello/hello.c`:
+## Step 1: Start With a Single `main.c`
+`cd` into nand-car-src/hello/src. Open `main.c` (using `nano`, `notepad.exe`, or your editor) and start with the simplest possible program:
 
 ```c
 #include <stdio.h>
 
 int main(void) {
-    printf("Hello from 32-bit MinGW!\n");
-    return 0;
+	printf("Hello world!\n");
+	return 0;
 }
 ```
 
+Compile and run it in **MSYS2 MINGW32**:
+  
 ```bash
-# Step 1: Compile Only (.c → .o)
-cd src/hello
-gcc -c hello.c -o hello.o
-```
- * -c stops after compiling and assembling but does not link to any external dependencies.
- * The output hello.o is machine code, but it cannot run yet because calls like printf haven't been attached to Windows' standard C library.
-
-```bash
-# Step 2: Link into an Executable (.o → .exe)
-gcc hello.o -o hello.exe
+gcc main.c -o hello.exe
 ./hello.exe
 ```
 
-```bash
-# Expected Output:
-Hello from 32-bit MinGW!
+## Step 2: Pull the Print Logic Into `hello()`
+
+Extract the `printf` call into its own function in the same file:
+  
+```c
+#include <stdio.h>
+
+void hello(void) {
+	printf("Hello world!\n");
+}
+
+int main(void) {
+	hello();
+	return 0;
+}
 ```
 
-#TODO make a better dll 
+Re-compile and verify the behavior stays identical:
+```bash
+gcc main.c -o hello.exe
+./hello.exe
+```
 
-Bonus: Building a Shared Library (.dll)
-J2534 drivers aren't .exe files—they're .dll files loaded by another program. The only change is -shared:
-gcc -shared -o example.dll hello.o
+## Step 3: Split Into `hello.c`, `hello.h`, and `main.c`
 
-Check Yourself
- * What file extension does compiling with -c produce?
- * What happens if you try to run ./hello.o directly?
+Now separate the implementation from the caller so other files can reuse `hello()`.
+`hello/src/hello.h` (the contract / declaration):
+```c
+#ifndef HELLO_H
+#define HELLO_H
 
+void hello(void);
+
+#endif
+```
+
+`nand-car-src/hello/src/hello.c` (the implementation):
+```c
+#include <stdio.h>
+#include "hello.h"
+
+void hello(void) {
+	printf("Hello world!\n");
+}
+```
+
+`main.c` (the caller, using quotes for a local include):
+  
+
+```c
+#include "hello.h"
+
+int main(void) {
+	hello();
+	return 0;
+}
+```
+
+> **Note:** Spinning up a separate `.c` file and `.h` header just to print a static string is way overkill for a one-off script. You do it here to practice the plumbing—and later in the lab, because a J2534 pass-through DLL has to expose fixed function signatures that external diagnostic tools can load.
+
+## Step 4: Compile a Shared Library (`.dll`)
+
+In **MSYS2 MINGW32** on Windows, a shared-library is called a `.dll` (we'll cover Windows export/import macros and `LoadLibrary` in detail later):
+
+```bash
+gcc -shared hello.c -o hello.dll
+gcc main.c -L. -lhello -o hello.exe
+./hello.exe
+```
+
+- `-I` (when your header lives in another folder, like `-I../include`) tells `gcc` where to look for `"hello.h"`.
+- `-L.` tells the linker to search the current directory for libraries.
+- `-lhello` links against the matching library (`libhello.so` / `hello.dll` / import lib).
+- On Windows, `hello.exe` also needs `hello.dll` reachable via `PATH` or sitting next to the `.exe` at runtime.
+
+
+## Check Yourself
+- Why does `main.c` use `#include "hello.h"` instead of `#include <stdio.h>`?
+- If you change the text inside `hello()`, do you need to edit `main.c`?
