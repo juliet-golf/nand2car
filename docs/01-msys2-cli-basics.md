@@ -10,7 +10,7 @@ SAE J2534 pass-through DLLs on Windows are traditionally **32-bit**. Using the M
 * Admin rights to install MSYS2
 
 ## Setup Commands
-1. Download and install MSYS2 to the default path (`C:\msys64`).
+1. Download and install [MSYS2](https://www.msys2.org/) to the default path (`C:\msys64`).
 2. Open **MSYS2 MINGW32** from the Start Menu (look for the blue/gray `MINGW32` icon—not `MSYS` or `UCRT64`).
 3. Update packages and install the 32-bit toolchain:
 
