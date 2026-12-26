@@ -13,20 +13,15 @@ A hands-on lab that takes a mechanic from zero command-line experience to compil
 
 ## Repository Layout
 * [`docs/`](docs/) — Step-by-step lessons (`01` through `09` + troubleshooting)
-* [`src/hello/`](src/hello/) — Starter C compiling/linking exercise
-* [`src/emulator/`](src/emulator/) — 2015 GM ECM emulator
-* [`src/passthru-shim/`](src/passthru-shim/) — Minimal 32-bit J2534-1 DLL
-* [`src/harness/`](src/harness/) — `LoadLibrary` test client
-* [`registry/`](registry/) — Windows Registry template and helper script
 
 ## Quickstart Reading Order
 1. [01 — MSYS2 & Command Line Basics](docs/01-msys2-cli-basics.md)
-2. [02 — C Hello World: Compiling & Linking](03-c-compile-and-link.md)
-3. [03 — Git & GitHub Basics](02-git-github-basics.md)
+3. [02 — Git & GitHub Basics](docs/02-git-github-basics.md)
+2. [03 — C Hello World: Compiling & Linking](docs/03-c-compile-and-link.md)
 4. [04 — Using `make` and `cmake`](docs/04-make-and-cmake.md)
-5. [05 — Windows Linking & The J2534 Registry](08-windows-linking-registry.md)
-6. [06 — Serial & Virtual COM Ports](05-serial-and-virtual-ports.md)
-7. [07 — Building the 2015 GM ECM Emulator](06-gm-ecm-emulator.md)
-8. [08 — Building & Registering the J2534 DLL](07-j2534-dll-setup.md)
+6. [05 — Serial & Virtual COM Ports](docs/05-serial-and-virtual-ports.md)
+7. [06 — Building the 2015 GM ECM Emulator](docs/06-gm-ecm-emulator.md)
+8. [07 — Building & Registering the J2534 DLL](docs/07-j2534-dll-setup.md)
+5. [08 — Windows Linking & The J2534 Registry](docs/08-windows-linking-registry.md)
 9. [09 — Linking Everything Together](docs/09-end-to-end-wiring.md)
 10. [Troubleshooting](docs/troubleshooting.md)
