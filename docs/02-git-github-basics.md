@@ -17,17 +17,23 @@ git config --global user.email "you@example.com"
 
 ## Daily Workflow Commands
 
+
 ### 1. Download a Repository
-Go to the [source repository](https://github.com/juliet-golf/nand-car-src) for this tutorial. 
+Before doing anything else, grab a local copy of the project source.
+
+1. Open the [source repository](https://github.com/juliet-golf/nand-car-src) on GitHub.
+2. Click the green **Code** button, then click the copy icon (two overlapping squares) next to the **HTTPS** URL.
 
 ![github_link](../.assets/github_link.png)
 
+3. In your **MSYS2 MINGW32** terminal, clone it and step into the new folder:
+
 ```bash
-git clone https://github.com/juliet-golf/nand-car-src.git
+git clone <paste the link you copied>
 cd nand-car-src
 ```
 
-- `git clone <url>` downloads a full copy of the project (including its commit history) into a new folder and wires up `origin` pointing back to GitHub.
+* `git clone <url>` downloads the full project (including its commit history) into a new `nand-car-src/` folder and points `origin` back to GitHub.
 
 ### 2. Inspect What Changed
 
